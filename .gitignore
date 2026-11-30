@@ -1,6 +1,29 @@
-.idea
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Backend (Gradle / Java)
 backend/build/
 backend/.gradle/
 backend/out/
-*.log
-.DS_Store
+backend/bin/
+backend/.kotlin/
+hs_err_pid*
+
+# Frontend: see frontend/.gitignore
+
+# Local env files
+.env
+.env.local

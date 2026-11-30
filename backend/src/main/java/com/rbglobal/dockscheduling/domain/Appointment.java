@@ -13,9 +13,15 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "appointments")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Appointment {
 
     @Id
@@ -45,9 +51,6 @@ public class Appointment {
     @Enumerated(EnumType.STRING)
     private AppointmentStatus status;
 
-    public Appointment() {
-    }
-
     public Appointment(Dock dock, String carrierId, String carrierName, DockType trailerType,
             LocalDateTime startTime, LocalDateTime endTime, AppointmentStatus status) {
         this.dock = dock;
@@ -56,70 +59,6 @@ public class Appointment {
         this.trailerType = trailerType;
         this.startTime = startTime;
         this.endTime = endTime;
-        this.status = status;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Dock getDock() {
-        return dock;
-    }
-
-    public void setDock(Dock dock) {
-        this.dock = dock;
-    }
-
-    public String getCarrierId() {
-        return carrierId;
-    }
-
-    public void setCarrierId(String carrierId) {
-        this.carrierId = carrierId;
-    }
-
-    public String getCarrierName() {
-        return carrierName;
-    }
-
-    public void setCarrierName(String carrierName) {
-        this.carrierName = carrierName;
-    }
-
-    public DockType getTrailerType() {
-        return trailerType;
-    }
-
-    public void setTrailerType(DockType trailerType) {
-        this.trailerType = trailerType;
-    }
-
-    public LocalDateTime getStartTime() {
-        return startTime;
-    }
-
-    public void setStartTime(LocalDateTime startTime) {
-        this.startTime = startTime;
-    }
-
-    public LocalDateTime getEndTime() {
-        return endTime;
-    }
-
-    public void setEndTime(LocalDateTime endTime) {
-        this.endTime = endTime;
-    }
-
-    public AppointmentStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(AppointmentStatus status) {
         this.status = status;
     }
 }

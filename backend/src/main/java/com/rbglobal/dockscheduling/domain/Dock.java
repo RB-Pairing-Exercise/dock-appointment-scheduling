@@ -8,9 +8,15 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "docks")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Dock {
 
     @Id
@@ -25,44 +31,9 @@ public class Dock {
 
     private boolean active;
 
-    public Dock() {
-    }
-
     public Dock(String name, DockType dockType, boolean active) {
         this.name = name;
         this.dockType = dockType;
-        this.active = active;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public DockType getDockType() {
-        return dockType;
-    }
-
-    public void setDockType(DockType dockType) {
-        this.dockType = dockType;
-    }
-
-    public boolean isActive() {
-        return active;
-    }
-
-    public void setActive(boolean active) {
         this.active = active;
     }
 }
