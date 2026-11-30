@@ -8,19 +8,16 @@ import com.rbglobal.dockscheduling.repository.AppointmentRepository;
 import com.rbglobal.dockscheduling.repository.DockRepository;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class DataSeeder implements CommandLineRunner {
 
     private final DockRepository dockRepository;
     private final AppointmentRepository appointmentRepository;
-
-    public DataSeeder(DockRepository dockRepository, AppointmentRepository appointmentRepository) {
-        this.dockRepository = dockRepository;
-        this.appointmentRepository = appointmentRepository;
-    }
 
     @Override
     public void run(String... args) {

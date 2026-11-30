@@ -11,6 +11,7 @@ public class CorsConfig implements WebMvcConfigurer {
     @Value("${app.cors.allowed-origin}")
     private String allowedOrigin;
 
+
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
